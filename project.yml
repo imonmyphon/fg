@@ -1,0 +1,22 @@
+name: FrameGrabber
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  FrameGrabber:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.framegrabber
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Frame Grabber
+        UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: Save video frames to your library.
