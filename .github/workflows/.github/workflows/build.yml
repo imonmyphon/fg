@@ -1,0 +1,16 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      
+uses: actions/checkout@v4
+run: brew install xcodegen
+run: xcodegen generate
+run: xcodebuild -project FrameGrabber.xcodeproj -target FrameGrabber -configuration Release -sdk iphoneos SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build
+run: mkdir Payload && cp -R build/Release-iphoneos/FrameGrabber.app Payload/ && zip -r FrameGrabber.ipa Payload
+uses: actions/upload-artifact@v4
+with:
+  name: FrameGrabber
+  path: FrameGrabber.ipa
